@@ -1168,6 +1168,8 @@
     margin-bottom: 2rem;
   }
 
+  .year-nav { margin-bottom: 0.75rem; }
+
   .month-nav button {
     padding: 0.4rem 0.85rem;
     font-family: 'Source Sans 3', sans-serif;
@@ -1618,9 +1620,13 @@
   <div class="subpage-header">
     <button class="subpage-back" onclick="hidePage('assignments')">← Back to Resources</button>
     <h1>Monthly Assignments</h1>
-    <p>Year 1 — Your guide for each month's father-son journey.</p>
+    <p><span id="assignmentsYear">Year 2</span> — Your guide for each month's father-son journey.</p>
   </div>
   <div class="subpage-body">
+    <div class="month-nav year-nav" id="yearNav">
+      <button onclick="showYear(1)">Year 1</button>
+      <button class="active" onclick="showYear(2)">Year 2</button>
+    </div>
     <div class="month-nav" id="monthNav">
       <button class="active" onclick="showMonth(0)">Jan</button>
       <button onclick="showMonth(1)">Feb</button>
@@ -1649,7 +1655,7 @@ function showPage(page) {
     document.getElementById('curriculumPage').classList.add('active');
   } else if (page === 'assignments') {
     document.getElementById('assignmentsPage').classList.add('active');
-    showMonth(0);
+    showMonth(new Date().getMonth()); // open to the current month
   }
   document.body.style.overflow = 'hidden';
 }
@@ -1663,8 +1669,8 @@ function hidePage(page) {
   document.body.style.overflow = '';
 }
 
-// Monthly assignments data
-const months = [
+// Monthly assignments data — Year 1
+const year1Months = [
   {
     title: "January: Faith Stories",
     way: "Our faith defines who we are and how we operate in this world.",
@@ -1935,9 +1941,377 @@ const months = [
   }
 ];
 
+// Monthly assignments data — Year 2
+const year2Months = [
+  {
+    title: "January: New Year's Resolutions",
+    way: "God's mercies are new every morning, and so are our opportunities. Never miss an opportunity for a fresh start.",
+    assignment: [
+      { who: "Dad", text: "Create a list of New Year's Resolutions for the new year" },
+      { who: "Son", text: "Create a list of New Year's Resolutions for the new year" }
+    ],
+    oneOnOne: [
+      "Start by praying together",
+      "Dad will share his resolutions, the why behind them, and the way he will track them",
+      "Son will share his resolutions, the why behind them, and how he plans to keep track"
+    ],
+    versesIntro: "What does God say about fresh starts?",
+    verses: [
+      { ref: "Lamentations 3:22–23", text: "His mercies are new every morning" },
+      { ref: "Isaiah 43:18–19", text: "God is doing a new thing" },
+      { ref: "2 Corinthians 5:17", text: "In Christ we are a new creation" },
+      { ref: "Philippians 3:13–14", text: "Forget what is behind and press on" }
+    ],
+    questions: [
+      "What is one thing from last year you are proud of? One thing you would like to change if you did it again?",
+      "Why do most people give up on their resolutions?",
+      "Which of your resolutions will help you become more like Jesus?",
+      "How can we help each other when we fall off track?"
+    ],
+    group: [
+      "Each dad and son shares one resolution and how he will track it",
+      "Pair up with someone outside your family to check in with this month"
+    ],
+    walk: "Set 3 to 5 New Year's Resolutions and a way to track them"
+  },
+  {
+    title: "February: Falling in Love",
+    way: "Love is more than a feeling. God's love for us shows us how to love someone else.",
+    assignment: [
+      { who: "Dad", text: "Tell your son the story of falling in love with your wife. If your story has hard chapters before, share what they taught you" },
+      { who: "Son", text: "Interview another married couple you respect (grandparents, family friends) about how they met" }
+    ],
+    oneOnOne: [
+      "Pray together. Go somewhere that is part of Dad's story, or look through old photos together. Talk about the difference between a crush and love."
+    ],
+    versesIntro: "What does real love look like?",
+    verses: [
+      { ref: "1 Corinthians 13:4–7", text: "Love is patient and kind" },
+      { ref: "Genesis 29:20", text: "Jacob worked seven years for Rachel" },
+      { ref: "Song of Solomon 8:6–7", text: "Many waters cannot quench love" },
+      { ref: "1 John 4:19", text: "We love because God first loved us" }
+    ],
+    questions: [
+      "What surprised you about Dad's story?",
+      "How do movies and social media describe love? What do they get right and wrong?",
+      "Which word in 1 Corinthians 13 is hardest for you to live out?",
+      "What kind of man do you want to be before you fall in love?"
+    ],
+    group: [
+      "Dads share a short version of their love story",
+      "Sons share what they learned from the couple they interviewed"
+    ],
+    walk: "Choose one description of love from 1 Corinthians 13 and practice it at home every day for a week"
+  },
+  {
+    title: "March: Favorite Book (Dad's Pick)",
+    way: "Good books let us learn from people we will never meet and lives we will never live.",
+    assignment: [
+      { who: "Dad", text: "Pick a book that shaped you and tell your son why you chose it" },
+      { who: "Dad & Son", text: "Read it together this month. If it is long, pick the chapters that matter most" }
+    ],
+    oneOnOne: [
+      "Pray together. Meet at a bookstore, library, or coffee shop and bring the book. Dad shares when he first read it and what was going on in his life."
+    ],
+    versesIntro: "Why should we be readers and learners?",
+    verses: [
+      { ref: "Proverbs 18:15", text: "The wise seek knowledge" },
+      { ref: "Romans 15:4", text: "Scripture was written to teach us and give us hope" },
+      { ref: "2 Timothy 4:13", text: "Even in prison, Paul asked for his books" }
+    ],
+    questions: [
+      "Why do you think this book mattered so much to Dad?",
+      "Which character or idea stood out to you?",
+      "What does the book say about life that agrees with the Bible? What does not?",
+      "What is one thing from the book you want to remember in ten years?"
+    ],
+    group: [
+      "Each son introduces his dad's book and gives a one minute review",
+      "Dads share one way the book changed how they live"
+    ],
+    walk: "Write a short note inside the front cover about what you learned, date it, and keep the book"
+  },
+  {
+    title: "April: The Church",
+    way: "The church is not a building we go to. It is a family we belong to and serve with.",
+    assignment: [
+      { who: "Dad", text: "Share your history with church, both the good and the hard" },
+      { who: "Son", text: "Ask a pastor, elder, or longtime member why they love the church" },
+      { who: "Dad & Son", text: "Find one way to serve together at church this month" }
+    ],
+    oneOnOne: [
+      "Pray together. Meet at your church if you can. Walk around and pray for the people who will sit in those seats on Sunday."
+    ],
+    versesIntro: "Why does the church matter?",
+    verses: [
+      { ref: "Acts 2:42–47", text: "How the first believers lived together" },
+      { ref: "Hebrews 10:24–25", text: "Do not neglect meeting together" },
+      { ref: "1 Corinthians 12:12–27", text: "One body with many parts" },
+      { ref: "Ephesians 2:19–22", text: "Members of the household of God" }
+    ],
+    questions: [
+      "What do you like about church? What is hard or boring about it?",
+      "What would you miss if our church did not exist?",
+      "What gift do you have that the church needs?",
+      "What should we do when people in the church let us down?"
+    ],
+    group: [
+      "Share one person at church who has made a difference in your life",
+      "Easter often falls in April. Talk about why the resurrection is the reason the church exists"
+    ],
+    walk: "Learn the names of 3 people at church you do not know, and serve in one role this month"
+  },
+  {
+    title: "May: Cook Together",
+    way: "Sharing a meal is one of the simplest ways to love people. Jesus did it all the time.",
+    assignment: [
+      { who: "Dad & Son", text: "Plan, shop for, and cook a full meal together for your family" },
+      { who: "Dad", text: "Teach a family recipe, or learn a new one with your son" },
+      { who: "Son", text: "Choose the menu, set the table, and pray before the meal" }
+    ],
+    oneOnOne: [
+      "Pray together. Use the cooking time as your 1:1 time. Put phones away and talk while you work. Clean the kitchen together when you are done."
+    ],
+    versesIntro: "What happens around the table in the Bible?",
+    verses: [
+      { ref: "John 21:9–12", text: "Jesus cooks breakfast for His friends" },
+      { ref: "Luke 24:30–31", text: "The disciples recognize Jesus at the table" },
+      { ref: "Acts 2:46", text: "Believers broke bread in their homes with glad hearts" },
+      { ref: "1 Corinthians 10:31", text: "Eat and drink to the glory of God" }
+    ],
+    questions: [
+      "Why do you think Jesus spent so much time eating with people?",
+      "What is your favorite memory around a table?",
+      "Who usually serves our family? How can we thank them?",
+      "Who do we know who could use a seat at our table?"
+    ],
+    group: [
+      "Have dads and sons cook the group meal together, with each pair bringing one dish",
+      "Share the story behind your dish"
+    ],
+    walk: "Cook a meal for someone outside your home, such as a neighbor, a new family, or someone having a hard time"
+  },
+  {
+    title: "June: Community",
+    way: "God did not make us to walk alone. Strong men let others carry them and help carry others.",
+    assignment: [
+      { who: "Dad", text: "Tell your son about the men who have carried you through a hard season" },
+      { who: "Son", text: "Make a list of the 5 people you spend the most time with and how each one influences you" }
+    ],
+    oneOnOne: [
+      "Pray together. Draw a circle with your names in the middle and write in the people God has placed around you. Talk about who is close, who is missing, and who needs you."
+    ],
+    versesIntro: "Why do we need each other?",
+    verses: [
+      { ref: "Ecclesiastes 4:9–12", text: "Two are better than one" },
+      { ref: "Galatians 6:2", text: "Bear one another's burdens" },
+      { ref: "Mark 2:1–5", text: "Four men carry their friend to Jesus" },
+      { ref: "Romans 12:15", text: "Rejoice and weep with others" }
+    ],
+    questions: [
+      "Who would you call if you were in trouble? Who would call you?",
+      "When have you felt left out or alone? What helped?",
+      "What is the difference between being popular and being known?",
+      "What makes it hard for men to ask for help?"
+    ],
+    group: [
+      "Share one thing this group has meant to you so far",
+      "Each person shares one burden or prayer request, and the group prays for it"
+    ],
+    walk: "Dads, hold a gathering of men who are important to you this month and invite your son to attend."
+  },
+  {
+    title: "July: Favorite Book (Son's Pick)",
+    way: "What our sons love is worth our time. We grow closer when we step into each other's world.",
+    assignment: [
+      { who: "Son", text: "Pick a favorite book and tell your dad why you love it. Any kind of book counts, including fiction, graphic novels, or sports stories" },
+      { who: "Dad", text: "Read the whole book this month and come with 3 questions for your son" }
+    ],
+    oneOnOne: [
+      "Pray together. Son leads this time. He picks the place, runs the conversation, and shares his favorite part. Dad listens more than he talks."
+    ],
+    versesIntro: "What does the Bible say about learning and asking questions?",
+    verses: [
+      { ref: "Luke 2:46–47", text: "Jesus at age 12, listening and asking questions" },
+      { ref: "Proverbs 2:1–5", text: "Search for wisdom like hidden treasure" },
+      { ref: "Daniel 1:17", text: "God gave Daniel and his friends learning and skill" }
+    ],
+    questions: [
+      "Which character is most like you? Which one do you want to be like?",
+      "What is the main battle in this story? Do you face anything like it?",
+      "Where do you see courage, sacrifice, or forgiveness in the story?",
+      "Does anything in the book remind you of the story of Jesus?"
+    ],
+    group: [
+      "Each dad introduces his son's book and what he learned about his son by reading it",
+      "Sons vote on which book the group should read next"
+    ],
+    walk: "Dads and sons: Ask one friend or family member about their favorite book and read some of it"
+  },
+  {
+    title: "August: Forgiveness",
+    way: "We forgive because God forgave us first. Forgiveness sets us free.",
+    assignment: [
+      { who: "Dad", text: "Share a time you had to forgive someone, and a time you needed to be forgiven" },
+      { who: "Son", text: "Write down the name of someone who has hurt you and what happened. You can keep it private" }
+    ],
+    oneOnOne: [
+      "Pray together. Dad goes first and asks his son, \"Is there anything I need to ask your forgiveness for?\" Listen without defending yourself. Then trade places."
+    ],
+    versesIntro: "Why and how do we forgive?",
+    verses: [
+      { ref: "Ephesians 4:32", text: "Forgive as God in Christ forgave you" },
+      { ref: "Matthew 18:21–35", text: "The servant who would not forgive" },
+      { ref: "Luke 23:34", text: "Jesus forgives from the cross" },
+      { ref: "Psalm 103:12", text: "Our sins are removed as far as east from west" }
+    ],
+    questions: [
+      "What makes it hard to forgive someone who is not sorry?",
+      "What is the difference between forgiving someone and trusting them again?",
+      "What happens inside us when we hold a grudge?",
+      "Is there anything you have trouble believing God has forgiven?"
+    ],
+    group: [
+      "Read Matthew 18:21 to 35 out loud and talk about which person you relate to most",
+      "Dads share a story of forgiveness that changed a relationship"
+    ],
+    walk: "Pray every day for one person who has hurt you. If it is safe and wise, take a step toward making peace"
+  },
+  {
+    title: "September: Sin",
+    way: "Sin is real and serious, but it does not get the last word. Jesus does.",
+    assignment: [
+      { who: "Dad", text: "Share, at a level right for your son's age, a sin you have battled and how God has met you in it" },
+      { who: "Son", text: "Read Genesis 3 and write down what Adam and Eve did after they sinned" }
+    ],
+    oneOnOne: [
+      "Pray together. Read Psalm 51 out loud, taking turns. Leave a few minutes of quiet for each of you to confess to God, then remind each other of the good news."
+    ],
+    versesIntro: "What does the Bible say about sin and grace?",
+    verses: [
+      { ref: "Romans 3:23", text: "All have sinned" },
+      { ref: "Romans 6:23", text: "The wages of sin and the free gift of God" },
+      { ref: "Romans 5:8", text: "Christ died for us while we were still sinners" },
+      { ref: "1 Corinthians 10:13", text: "God provides a way of escape" }
+    ],
+    questions: [
+      "How would you explain sin to a friend who has never heard of it?",
+      "Why do we want to hide when we sin? What does God do in Genesis 3?",
+      "What situations make it easier for you to sin? What is your way out?",
+      "What is the difference between guilt that leads us to God and shame that keeps us away?"
+    ],
+    group: [
+      "Talk about why confession (James 5:16) is so hard and so helpful. No one has to share details",
+      "Dads share what helps them fight sin"
+    ],
+    walk: "Choose one trusted person who can ask you honest questions, and check in with them every week this month"
+  },
+  {
+    title: "October: Favorite Sport or Game",
+    way: "God made us to enjoy his creation and how we enjoy sports and our favorite teams is part of that.",
+    assignment: [
+      { who: "Dad", text: "Teach your son your favorite sport or go with them to a game for your favorite team." },
+      { who: "Son", text: "Teach your dad your favorite sport or game. Video games count" }
+    ],
+    oneOnOne: [
+      "Pray together. Play or attend both games. Afterward, talk about the experience."
+    ],
+    versesIntro: "What can we learn from sports and play?",
+    verses: [
+      { ref: "1 Corinthians 9:24–27", text: "Run to win and train with discipline" },
+      { ref: "Hebrews 12:1–2", text: "Run with endurance, eyes on Jesus" },
+      { ref: "Proverbs 17:22", text: "A joyful heart is good medicine" },
+      { ref: "Zechariah 8:5", text: "Children playing in the streets of God's city" }
+    ],
+    questions: [
+      "Why do you love this sport/game/team?",
+      "What does it teach you that you could not learn in a classroom?",
+      "How would your teammates or opponents describe you?",
+      "When does a game become too important?"
+    ],
+    group: [
+      "Hold a dads and sons game night or attend a game together",
+      "End by naming one good thing you saw in another person while playing/watching"
+    ],
+    walk: "Encourage one teammate or opponent every time you play this month"
+  },
+  {
+    title: "November: Community Service",
+    way: "Jesus washed feet, so shall we.",
+    assignment: [
+      { who: "Dad & Son", text: "Choose one need in your community and serve together for at least 2 hours" },
+      { who: "Son", text: "Help choose the place and make the plan" },
+      { who: "Dad", text: "Share a time someone served you when you needed it" }
+    ],
+    oneOnOne: [
+      "Pray together before you serve, and ask God to help you see people the way He does. Afterward, get a meal together and talk about who you met."
+    ],
+    versesIntro: "Why does God call us to serve?",
+    verses: [
+      { ref: "Matthew 25:35–40", text: "Serving others is serving Jesus" },
+      { ref: "1 John 3:17–18", text: "Love in deed and in truth" },
+      { ref: "James 2:15–17", text: "Faith without works is dead" },
+      { ref: "Galatians 5:13", text: "Through love serve one another" }
+    ],
+    questions: [
+      "What did you notice that you do not usually see?",
+      "What was uncomfortable about serving? What was good about it?",
+      "What did you learn from someone you served?",
+      "Is there a difference between helping people and knowing them?"
+    ],
+    group: [
+      "Serve together as a group this month, then debrief over a meal"
+    ],
+    walk: "Do one act of service this month together as a father and son and try to do one act of service each week to discuss"
+  },
+  {
+    title: "December: Holiday Tradition",
+    way: "Traditions help us remember what God has done and pass it on to the next generation.",
+    assignment: [
+      { who: "Dad", text: "Share a holiday tradition from your childhood and where it came from" },
+      { who: "Son", text: "Ask a grandparent or older relative about Christmas when they were young" },
+      { who: "Dad & Son", text: "Start one new tradition for your family that points to Jesus" }
+    ],
+    oneOnOne: [
+      "Pray together. Do a favorite tradition together, such as picking out a tree, baking, or driving to see lights. Read Luke 2 and talk about what you want your home to feel like at Christmas."
+    ],
+    versesIntro: "Why do we remember and celebrate?",
+    verses: [
+      { ref: "Luke 2:8–20", text: "The shepherds hear the good news" },
+      { ref: "Isaiah 9:6", text: "For to us a child is born" },
+      { ref: "Joshua 4:6–7", text: "Stones to help the children remember" },
+      { ref: "Deuteronomy 6:6–7", text: "Teach these things to your children" }
+    ],
+    questions: [
+      "Which of our family traditions is your favorite? Why?",
+      "What distracts us most from Jesus at Christmas?",
+      "Which tradition do you want to carry on with your own family someday?",
+      "Where did you see God at work this year?"
+    ],
+    group: [
+      "Each pair brings a food, song, ornament, or story from a family tradition",
+      "Look back on Year 2 and share a favorite month"
+    ],
+    walk: "Try to start a tradition with friends or families this month - do something special that takes time, rather than money"
+  }
+];
+
+const curriculum = { 1: year1Months, 2: year2Months };
+let currentYear = 2;
+let currentMonth = 0;
+
+// Switch years, staying on the same month
+function showYear(year) {
+  currentYear = year;
+  document.querySelectorAll('#yearNav button').forEach((b, i) => b.classList.toggle('active', i + 1 === year));
+  document.getElementById('assignmentsYear').textContent = 'Year ' + year;
+  showMonth(currentMonth);
+}
+
 function showMonth(index) {
-  const m = months[index];
-  const btns = document.querySelectorAll('.month-nav button');
+  currentMonth = index;
+  const m = curriculum[currentYear][index];
+  const btns = document.querySelectorAll('#monthNav button');
   btns.forEach((b, i) => b.classList.toggle('active', i === index));
 
   let versesHtml = '';
@@ -1947,7 +2321,17 @@ function showMonth(index) {
     ).join('') + '</ul>';
   }
 
-  let oneOnOneHtml = m.oneOnOne.map(s => '<p>• ' + s + '</p>').join('');
+  // A single item reads as a paragraph; several read as bullets
+  const listHtml = items => items.map(s => '<p>' + (items.length > 1 ? '• ' : '') + s + '</p>').join('');
+
+  const assignments = m.assignment || [
+    { who: 'Dad', text: m.assignment_dad },
+    { who: 'Son', text: m.assignment_son }
+  ];
+  const assignmentHtml = assignments.map(a => '<p><strong>' + a.who + ':</strong> ' + a.text + '</p>').join('');
+
+  const oneOnOneHtml = listHtml(m.oneOnOne);
+  const groupHtml = listHtml([].concat(m.group));
 
   document.getElementById('monthContent').innerHTML =
     '<h2 class="assignment-month-title">' + m.title + '</h2>' +
@@ -1955,10 +2339,7 @@ function showMonth(index) {
 
     '<div class="assignment-section">' +
       '<h3 class="assignment-section-title">📝 Assignment</h3>' +
-      '<div class="assignment-content">' +
-        '<p><strong>Dad:</strong> ' + m.assignment_dad + '</p>' +
-        '<p><strong>Son:</strong> ' + m.assignment_son + '</p>' +
-      '</div>' +
+      '<div class="assignment-content">' + assignmentHtml + '</div>' +
     '</div>' +
 
     '<div class="assignment-section">' +
@@ -1981,7 +2362,7 @@ function showMonth(index) {
 
     '<div class="assignment-section">' +
       '<h3 class="assignment-section-title">👥 Group Discussion</h3>' +
-      '<div class="assignment-content"><p>' + m.group + '</p></div>' +
+      '<div class="assignment-content">' + groupHtml + '</div>' +
     '</div>' +
 
     '<div class="walk-card">' +
